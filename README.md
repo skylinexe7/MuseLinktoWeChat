@@ -8,7 +8,7 @@
 
 ## 安装（约 10 分钟）
 
-1. 在本仓库的 Releases 里下载 `MLTW-skill.zip` 和 `Install-prompts.md`
+1. 在本仓库的 Releases 里下载 `MLTW-v3.1.zip` 和 `Install-prompts.md`
 2. 新开一个 Muse 对话，把 zip 作为附件上传，再把 `Install-prompts.md` 里的整段文字发给它
 3. 你的 Muse 会先审查代码、再安装部署；最后的微信扫码登录由你本人完成
 
@@ -22,7 +22,7 @@
 
 当年照着 work.md 部署的，按这条走：
 
-1. 新开一个 Muse 对话，上传 `MLTW-skill.zip`，把 `Install-prompts.md` 整段发给它，并补一句：「我是从 md 文档版升级，不要新装、不要重新扫码，按升级处理」。
+1. 新开一个 Muse 对话，上传 `MLTW-v3.1.zip`，把 `Install-prompts.md` 整段发给它，并补一句：「我是从 md 文档版升级，不要新装、不要重新扫码，按升级处理」。
 2. 让它审查后把 `mltw_skill` 装进 `~/workspace/custom-skills/`，然后对照新版逐项核对你现有的桥，缺什么补什么：
    - serve 还在用 nohup 手工跑的 → 按参考指南 §3.5 改成 systemd，并生成 `state/proxy.env`（不补会「假活」：进程在、消息收不到）
    - 回复还靠定时任务轮询的 → 换成哨兵 hook（30 秒扫一次）+ 固定 30 分钟巡检，原来那个轮询任务要停用或换成新版巡检，两套同时跑会把一条消息回两遍
@@ -35,16 +35,20 @@
 
 装过 MLTW-skill-beta（技能名 `mltw_skill_beta`）的，按这条走：
 
-1. 新开对话，把新版 `MLTW-skill.zip` 发给你的 Muse，说明是「从 beta 版升级」。
+1. 新开对话，把新版 `MLTW-v3.1.zip` 发给你的 Muse，说明是「从 beta 版升级」。
 2. 让它把 `~/workspace/custom-skills/` 里的旧 `mltw_skill_beta` 文件夹删掉，再装入新的 `mltw_skill`——新版改了名，两个文件夹不要同时留着。桥目录和登录状态不动，不用重新扫码。
 3. 对照 `CHANGELOG.md` 里 0.2.0 和 1.0.0 两节，把运行时差异补上，主要是 P16 的发送规则：有定时/主动发送任务的，改成发送时现取最新 token。systemd 模板的 `__HOME__` 占位符只影响新装，已装好的不用重装。
 4. 跑 `doctor.py` 零 FAIL，再发一条微信测试消息验证。
 
 以后 1.0.0 之后的小版本升级更简单：整夹覆盖 `mltw_skill`，再跑一遍 `doctor.py` 就行。
 
+### 支线 C：从 v3.1beta 升级
+
+技能名没变（`mltw_skill`），直接用新版 `MLTW-v3.1.zip` 整夹覆盖，跑 `doctor.py` 零 FAIL 即可，不用重新扫码。旧的 `state/beta.json` 会被忽略，可以删掉；15 天限制解除。
+
 ## 能力与限制
 
-- 仅支持绑定账号本人的 1 对 1 私聊、纯文字回复
+- 仅支持绑定账号本人的 1 对 1 私聊；文字、图片、视频、文件、语音都能收发（语音只能收、发语音是文件形式）
 - 不能进群、不能主动推送、不能同步历史消息
 - 这不是官方消息通道，依赖 ClawBot/iLink，接口或插件政策变化可能导致失效
 - 登录 token 只保存在你自己的机器上，不要外传
