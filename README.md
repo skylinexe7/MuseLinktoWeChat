@@ -1,6 +1,6 @@
 # MLTW — Muse Link to WeChat
 
-让你的 Muse 住进微信。MLTW 通过腾讯公开的 ClawBot 插件和 iLink 协议，把 Muse 和你自己的微信连起来：在微信里给你的 Muse 发文字任务，它真实执行后把结果回传到微信。
+让你的 Muse 住进微信。MLTW 通过腾讯公开的 ClawBot 插件和 iLink 协议，把 Muse 和你自己的微信连起来：在微信里与你的 Muse 发文字、 图片、 视频、 音频、 文件等消息，它真实执行后把结果回传到微信。
 
 ## 当前形态：MLTW-skill
 
@@ -41,10 +41,6 @@
 4. 跑 `doctor.py` 零 FAIL，再发一条微信测试消息验证。
 
 以后 1.0.0 之后的小版本升级更简单：整夹覆盖 `mltw_skill`，再跑一遍 `doctor.py` 就行。
-
-### 支线 C：从 v3.1beta 升级
-
-技能名没变（`mltw_skill`），直接用新版 `MLTW-v3.1.zip` 整夹覆盖，跑 `doctor.py` 零 FAIL 即可，不用重新扫码。旧的 `state/beta.json` 会被忽略，可以删掉；15 天限制解除。
 
 ## 能力与限制
 
